@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Āste Atelier</title>
+
+<meta name="description" content="Āste Atelier designs wellness interiors and resorts from evidence: light, sound, air and heat set to measured targets, and guest behaviour tracked after opening.">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Āste Atelier">
+<meta property="og:description" content="Āste Atelier designs wellness interiors and resorts from evidence: light, sound, air and heat set to measured targets, and guest behaviour tracked after opening.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3EDE3;color:#332C25;font-family:Newsreader,Georgia,serif;font-size:18px;line-height:29px;-webkit-font-smoothing:antialiased}
+/* Brand display face: Antonia H1 Light (licensed, installed on the viewer machine). Jost 300 is the web fallback. */
+h2,.dispF{font-family:"Antonia H1 Light","Antonia H1",Jost,"Helvetica Neue",Arial,sans-serif!important;font-weight:300!important}
+h1,h2,h3,p{margin:0}
+h2{text-wrap:balance}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+html{scroll-behavior:smooth}
+.heroVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media (max-aspect-ratio:1/1) and (max-width:720px){.heroVid{object-fit:contain;top:50%;height:auto;inset:auto 0;transform:translateY(-50%)}.heroStage{background:#D9D0C1}}
+.valuesBg{background:linear-gradient(rgba(243,237,227,.5),rgba(243,237,227,.5)),url(images/20cad3a2bf6539a370a1bae254fb1f0a.jpg) center/cover no-repeat}
+@keyframes breathFill{0%{transform:scaleY(0)}40%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.breathFill{animation:breathFill 10s ease-in-out infinite;transform-origin:bottom}
+@media (prefers-reduced-motion:reduce){.breathBar{display:none}}
+.imgSlot{background:url(images/20cad3a2bf6539a370a1bae254fb1f0a.jpg) center/cover no-repeat #D5C5AC}
+@media (pointer:fine){html,body,*{cursor:none!important}}
+.curRing,.curTrail{position:fixed;left:0;top:0;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .5s ease}
+@keyframes nameIn{from{opacity:0;filter:blur(7px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+@supports (animation-timeline:view()){.nameIn{animation:nameIn linear both;animation-timeline:view();animation-range:entry 25% cover 38%}}
+.opt{transition:background .5s ease}
+.viewBtn,.navArrow{transition:background .4s ease,color .4s ease}.viewBtn:hover,.navArrow:not([disabled]):hover{background:#F3EDE3!important;color:#332C25!important}.viewBtn:focus-visible,.navArrow:focus-visible{outline:2px solid #F3EDE3;outline-offset:3px}
+.opt:hover{background:#EAE1D3}
+.bar{transition:height 1.1s cubic-bezier(.22,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes lit{from{opacity:.18}to{opacity:1}}
+@supports (animation-timeline:view()){.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.lit{animation:lit linear both;animation-timeline:view();animation-range:entry 20% cover 42%}}
+@media (prefers-reduced-motion:reduce){.heroTrack{height:auto!important}.heroStage{position:relative!important;height:100vh!important}*{animation:none!important;transition:none!important}}
+
+html{-webkit-text-size-adjust:100%}
+img,video{max-width:100%}
+.heroStage,.svcStage,.workStage{height:100vh;height:100svh}
+@media (pointer:coarse){.curRing,.curTrail,.cursorGlow{display:none!important}}
+@media (max-width:1024px){
+.topbar{padding:20px 32px!important}
+.foundRow{gap:36px!important}
+.secMeas{padding:88px 24px 40px!important}
+.workTxt{padding:0 40px 88px!important}
+.workNav{right:40px!important;bottom:48px!important}
+}
+@media (max-width:720px){
+body{font-size:17px;line-height:27px}
+.topbar{padding:12px 18px!important;gap:6px 12px!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hdrLogoWrap{position:static!important;transform:none!important;order:-1;flex:0 0 100%;display:flex!important;justify-content:center}
+.hdrLogo{width:56px!important}
+.topNav{gap:6px 16px!important;font-size:10.5px!important;letter-spacing:0.14em!important}
+.topCta{font-size:10.5px!important;letter-spacing:0.14em!important}
+.breathBar{display:none}
+.heroLogo{width:clamp(30px,9.5vw,48px)!important}
+.heroTag{top:60%!important;padding:0 28px;font-size:17px!important;line-height:1.5!important;letter-spacing:0.04em!important}
+.heroCue{bottom:22px!important}
+.secQ{padding:112px 22px 24px!important}
+.secName{padding:24px 22px 80px!important}
+.secName p{font-size:19px!important;line-height:30px!important}
+.wTrack>div{padding:0 22px!important}
+.w4{margin-top:28px!important}
+.secFound{padding:88px 22px 56px!important}
+.hH2{font-size:32px!important;line-height:38px!important}
+.foundRow{gap:44px!important}
+.nm{font-size:29px!important;line-height:35px!important}
+.svcStage{padding:76px 18px 18px!important;align-items:flex-start!important;box-sizing:border-box}
+.svcWrap{gap:14px!important}
+.svcWrap h2{font-size:23px!important;line-height:1.2!important}
+.svcCols{gap:14px!important}
+.svcCols>div:first-child>div{padding:9px 14px!important;font-size:19px!important}
+.svcImg{height:clamp(162px,30vh,288px)!important}
+.svcCols p{font-size:15.5px!important;line-height:1.5!important}
+.svcWrap>p{font-size:12.5px!important;line-height:19px!important}
+.workTxt{padding:0 22px 112px!important}
+.workTxt p:last-child{font-size:16px!important;line-height:25px!important}
+.workNav{right:auto!important;left:22px;bottom:32px!important}
+.secMeas{padding:72px 18px 32px!important}
+.calcCard{padding:24px 20px!important}
+.bigNum{font-size:46px!important;line-height:50px!important}
+.secMeas>div>div:first-child p{font-size:18px!important;line-height:29px!important}
+.secVal{padding:56px 22px 48px!important}
+.secContact{padding:40px 22px 88px!important}
+.secContact p{font-size:18px!important;line-height:29px!important}
+.secContact a{font-size:16px!important;word-break:break-all}
+}
+@media (min-width:721px) and (max-width:1100px){
+.topbar{padding:20px 28px!important}
+.topNav{gap:20px!important;font-size:11px!important}
+.topCta{font-size:11px!important}
+.heroTrack{height:300vh!important}
+.heroVid{object-fit:cover!important}
+.heroLogo{width:clamp(38px,5.5vw,58px)!important}
+.heroTag{padding:0 40px;font-size:clamp(14px,2vw,18px)!important}
+.qLine{white-space:normal!important;font-size:clamp(18px,3vw,26px)!important;padding:0 48px!important}
+.svcTrack{height:300vh!important}
+.svcStage{align-items:flex-start!important;padding:84px 28px 20px!important}
+.svcWrap{gap:16px!important}
+.svcH{white-space:normal!important;font-size:clamp(22px,3.4vw,30px)!important}
+.svcCols{gap:16px!important}
+.svcCols>div:first-child{flex:1 1 100%!important;flex-direction:row!important;flex-wrap:wrap}
+.svcCols>div:first-child>div{flex:1 1 45%;padding:10px 14px!important;font-size:19px!important}
+.svcImg{height:clamp(220px,34vh,420px)!important}
+.studioGrid{grid-template-columns:1fr 1fr!important}
+.secStudio{padding:24px 28px 100px!important}
+.secFound,.secVal,.secContact,.secData,.secMeas{padding-left:28px!important;padding-right:28px!important}
+.workTxt{padding:0 36px 88px!important}
+.workNav{right:36px!important;bottom:48px!important}
+.calcCard{padding:28px!important}
+}
+@media (max-width:720px){.qLine,.svcH{white-space:normal!important}.qLine{font-size:19px!important}}
+.qSerif,.qSerif p{font-family:Newsreader,Georgia,serif!important;font-weight:400!important}
+@media (max-width:1024px){.workLabel{left:36px!important}}
+@media (max-width:720px){.workLabel{left:22px!important;top:76px!important;font-size:10px!important;letter-spacing:0.18em!important}}
+@media (max-width:1100px){.svcGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:64px!important}}
+@media (max-width:600px){.svcGrid{grid-template-columns:1fr!important;row-gap:48px!important;margin-top:56px!important}.secSvc{padding:48px 22px 56px!important}.secSvc .svcRcv{margin-top:20px!important}}
+@media (max-width:720px){.studioGrid{grid-template-columns:1fr 1fr!important}.secStudio{padding:24px 18px 88px!important}}
+@media (max-width:380px){.topNav{gap:4px 12px!important}.nm{font-size:26px!important}.hH2{font-size:28px!important;line-height:34px!important}}
+@media (max-height:520px) and (orientation:landscape){
+.svcStage{align-items:flex-start!important;padding-top:64px!important}
+.svcImg{height:30vh!important}
+.heroTag{top:66%!important}
+}
+.menuBtn,.topCta .s,.navFoot{display:none}
+@media (max-width:720px){
+html{-webkit-tap-highlight-color:transparent}
+html.navOpen,html.navOpen body{overflow:hidden}
+.topbar{flex-wrap:nowrap!important;gap:0!important;padding:0 20px!important;height:60px;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hdrLogoWrap{z-index:3}
+.hdrLogo{width:50px!important}
+.menuBtn{display:block;position:relative;z-index:3;background:none;border:0;padding:12px 0;color:inherit;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.topCta{position:relative;z-index:3;font-size:11px!important;letter-spacing:.2em!important;padding:12px 0}
+.topCta .l{display:none}.topCta .s{display:inline}
+.topNav{position:fixed!important;inset:0;z-index:2;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px!important;background:#F3EDE3;color:#332C25;padding:80px 28px 40px;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s;font-size:13px}
+.topbar.open{color:#332C25!important;background:transparent!important}
+.topbar.open .hdrLogo{filter:brightness(0)!important}
+.topbar.open .topNav{opacity:1;visibility:visible;transition:opacity .6s ease}
+.topNav a{font-family:Jost,sans-serif;font-weight:300;font-size:clamp(26px,8vw,34px)!important;letter-spacing:.06em;text-transform:none;padding:12px 0;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+.topbar.open .topNav a{opacity:1;transform:none}
+.topbar.open .topNav a:nth-child(2){transition-delay:.06s}.topbar.open .topNav a:nth-child(3){transition-delay:.12s}.topbar.open .topNav a:nth-child(4){transition-delay:.18s}
+.navFoot{display:block;position:absolute;left:0;right:0;bottom:36px;text-align:center;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#A39279}
+.heroTrack{height:320vh!important}
+.heroVid{object-fit:cover!important;top:0!important;height:100%!important;inset:0!important;transform:none!important}
+.heroLogo{width:clamp(130px,42vw,200px)!important;left:50%!important}
+.heroTag{top:62%!important;padding:0 32px;font-size:14px!important;line-height:1.7!important;letter-spacing:.18em!important}
+.qLine{white-space:normal!important;top:17svh!important;font-size:15px!important;line-height:1.55!important;padding:0 36px!important}
+.wTrack{height:340vh!important}
+.wTrack>div{padding:0 30px!important;gap:18px!important;font-size:clamp(26px,7.4vw,34px)!important;line-height:1.3!important}
+.w3{max-width:15ch}
+.w4{width:78px!important;margin-top:34px!important}
+.legacyRow figure{flex:1 1 100%!important}
+.legacyRow{gap:22px!important;margin-top:44px!important}
+}
+</style>
+<style>#dc-root{display:contents}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+
+<header class="topbar" style="position:fixed;top:0;left:0;right:0;z-index:20;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:24px 48px;transition:background .6s ease,color .6s ease">
+<button class="menuBtn" type="button" aria-expanded="false">Menu</button>
+<a class="hdrLogoWrap" href="#" aria-label="āste" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;line-height:0"><img class="hdrLogo" src="images/logo.svg" alt="āste" style="display:block;width:68px;height:auto;filter:brightness(0);opacity:0;visibility:hidden;transition:filter .6s ease,opacity .6s ease,visibility .6s"></a>
+<nav class="topNav" style="display:flex;flex-wrap:wrap;gap:32px;font-family:Jost,sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500">
+<a href="#work">Work</a>
+<a href="#founders">Founders</a>
+<a href="#services">Services</a>
+<a href="#measured">Measured</a>
+<span class="navFoot">Tivat, Montenegro  ·  London</span>
+</nav>
+<a class="topCta" href="#contact" style="font-family:Jost,sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500"><span class="l">Begin a conversation</span><span class="s">Begin</span></a>
+</header>
+
+<div class="breathBar" aria-hidden="true" style="position:fixed;right:20px;top:50%;margin-top:-28px;width:2px;height:56px;background:rgba(163,146,121,0.28);z-index:15;border-radius:2px;overflow:hidden"><div class="breathFill" style="width:100%;height:100%;background:#A39279;opacity:0.75"></div></div>
+
+<div class="curTrail" aria-hidden="true" style="width:56px;height:56px;margin:-28px 0 0 -28px;z-index:99;background:radial-gradient(circle,rgba(74,66,57,0.20) 0%,rgba(74,66,57,0.09) 45%,rgba(74,66,57,0) 72%);filter:blur(3px)"></div>
+<div class="curRing" aria-hidden="true" style="width:26px;height:26px;margin:-13px 0 0 -13px;z-index:100;border:1px solid rgba(243,237,227,0.95);mix-blend-mode:difference;box-sizing:border-box;transition:opacity .5s ease,width .5s ease,height .5s ease,margin .5s ease"></div>
+<div class="cursorGlow" aria-hidden="true" style="position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:12;opacity:0;mix-blend-mode:multiply;background:radial-gradient(circle,rgba(214,190,160,0.9) 0%,rgba(214,190,160,0.45) 38%,rgba(214,190,160,0) 70%);will-change:transform,opacity"></div>
+
+<!-- HERO: the film plays as you scroll -->
+<section class="heroTrack" style="height:380vh;position:relative">
+<div class="heroStage" style="position:sticky;top:0;height:100vh;overflow:hidden;background:#D9D0C1">
+<img class="heroVid" src="images/8dacb1b5f1afe23d0a9a7d02e1903dad.webp" alt="" aria-hidden="true">
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 50% 56%,rgba(20,16,12,0.5),rgba(20,16,12,0.18) 75%),linear-gradient(rgba(20,16,12,0.3),rgba(20,16,12,0.15) 40%,rgba(20,16,12,0.4))"></div>
+<img class="heroLogo" src="images/logo.svg" alt="āste" style="position:absolute;left:50.2%;top:49.5%;width:clamp(48px,5.2vw,104px);height:auto;transform:translate(-50%,-50%);opacity:0.55;filter:blur(6px);pointer-events:none">
+<p class="heroTag" style="position:absolute;left:0;right:0;top:62%;margin:0;text-align:center;font-family:Jost,sans-serif;font-weight:400;font-size:clamp(14px,1.5vw,22px);letter-spacing:0.2em;text-transform:uppercase;color:#FBF8F3;text-shadow:0 1px 3px rgba(0,0,0,0.45),0 0 22px rgba(0,0,0,0.35);opacity:0">the architecture of time well lived<span style="display:block;margin-top:18px;font-size:11px;line-height:18px;letter-spacing:0.28em;color:rgba(251,248,243,0.88)">Wellness interiors and resorts, designed from evidence</span></p>
+<div class="heroCue" style="position:absolute;left:0;right:0;bottom:32px;text-align:center;font-family:Jost,sans-serif;font-size:11px;letter-spacing:0.32em;text-transform:uppercase;color:#FBF8F3;text-shadow:0 1px 3px rgba(0,0,0,0.5);transition:opacity .8s ease"><span style="display:block;margin-bottom:16px;font-size:12px;letter-spacing:0.22em;color:rgba(251,248,243,0.9)">Tivat, Montenegro  ·  London, UK</span>Scroll slowly</div>
+</div>
+</section>
+
+<!-- OUR QUESTION -->
+
+
+<!-- THREE WORDS, one after another -->
+<section class="wTrack" style="height:320vh;background:#F3EDE3;position:relative">
+<div class="dispF qSerif" style="position:sticky;top:0;height:100vh;isolation:isolate;overflow:hidden;color:#F3EDE3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 24px;font-family:Jost,sans-serif;font-weight:300;font-size:clamp(17px,2.5vw,32px);line-height:1.3">
+<h2 class="qLine qSerif" style="position:absolute;left:0;right:0;top:20vh;margin:0 auto;padding:0 24px;box-sizing:border-box;text-align:center;white-space:nowrap;font-family:Jost,sans-serif;font-weight:300;font-size:clamp(12px,2.5vw,32px);line-height:1.3;letter-spacing:0.01em;color:#F3EDE3">What do you create for people who have experienced everything?</h2>
+<img src="images/a0bf520a85c57350eb0fc6634d08fcc7.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;z-index:-2;display:block">
+<div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(36,30,24,0.52),rgba(36,30,24,0.62))"></div>
+<p class="w1" style="opacity:0">Time.</p>
+<p class="w2" style="opacity:0">Stillness.</p>
+<p class="w3" style="opacity:0">The feeling of not being observed.</p>
+<img class="w4" src="images/logo.svg" alt="āste" style="position:absolute;left:0;right:0;bottom:7vh;margin:0 auto;filter:brightness(0) invert(1);opacity:0;width:clamp(76px,7vw,112px);height:auto">
+</div>
+</section>
+
+<!-- THE NAME, after the answers -->
+<section class="secName" style="padding:40px 24px 120px;background:#F3EDE3;text-align:center">
+<p class="lit" style="max-width:640px;margin:0 auto;font-size:21px;line-height:33px;color:#6B6156">Āste is Sanskrit for “remains”: a place you arrive at and stay. We are an international practice designing landmark properties where design, wellbeing and longevity science meet development and operator economics.</p>
+</section>
+
+<!-- THE STUDIO -->
+<section id="studio" class="secStudio" style="padding:40px 24px 130px;background:#F3EDE3;text-align:center">
+<div class="rise" style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:28px;align-items:center">
+<h2 class="hH2" style="max-width:820px;font-family:Jost,sans-serif;font-weight:300;font-size:clamp(30px,4.2vw,48px);line-height:1.16;letter-spacing:0.01em">The science of living at the scale of the entire property.</h2>
+<p style="max-width:720px;font-size:19px;line-height:30px;color:#6B6156;text-wrap:pretty">We translate scientific evidence into architectural decisions that shape how properties are experienced, inhabited and operated. The work extends beyond dedicated wellness facilities, designing the conditions for rest, privacy, movement and recovery throughout the destination: making restoration an inherent quality of property rather than a separately programmed experience.</p>
+<div class="studioGrid" style="width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:28px">
+<div style="position:relative;aspect-ratio:1/1.05;overflow:hidden;background:#D5C5AC"><img src="images/0b20117475047ad92c0c1ea4df79cae1.jpg" alt="Longevity destinations" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"><div style="position:absolute;inset:0;background:rgba(36,30,24,0.14)"></div><p class="studioCap" style="position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);margin:0;font-family:Newsreader,Georgia,serif;font-size:clamp(17px,1.9vw,24px);line-height:1.2;color:#F3EDE3;text-align:center">Longevity Destinations</p></div>
+<div style="position:relative;aspect-ratio:1/1.05;overflow:hidden;background:#D5C5AC"><img src="images/c7e629f83586004898f5f3cc157a03bc.jpg" alt="Recovery retreats" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"><div style="position:absolute;inset:0;background:rgba(36,30,24,0.14)"></div><p class="studioCap" style="position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);margin:0;font-family:Newsreader,Georgia,serif;font-size:clamp(17px,1.9vw,24px);line-height:1.2;color:#F3EDE3;text-align:center">Recovery Retreats</p></div>
+<div style="position:relative;aspect-ratio:1/1.05;overflow:hidden;background:#D5C5AC"><img src="images/8fb4caa7c6285f76f1ba0a6978920227.jpg" alt="Hotel wellness and spas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"><div style="position:absolute;inset:0;background:rgba(36,30,24,0.14)"></div><p class="studioCap" style="position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);margin:0;font-family:Newsreader,Georgia,serif;font-size:clamp(17px,1.9vw,24px);line-height:1.2;color:#F3EDE3;text-align:center">Hotel Wellness and Spas</p></div>
+<div style="position:relative;aspect-ratio:1/1.05;overflow:hidden;background:#D5C5AC"><img src="images/21cd8d54f83aa3d57ff990715ed71477.jpg" alt="Yacht interiors" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"><div style="position:absolute;inset:0;background:rgba(36,30,24,0.14)"></div><p class="studioCap" style="position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);margin:0;font-family:Newsreader,Georgia,serif;font-size:clamp(17px,1.9vw,24px);line-height:1.2;color:#F3EDE3;text-align:center">Yacht Interiors</p></div>
+</div>
+<p style="font-family:Jost,sans-serif;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#6B6156;line-height:20px">Restorative hospitality and private living</p>
+</div>
+</section>
+
+<!-- WORK: scroll moves the projects left to right -->
+<section id="work" class="workTrack" style="position:relative;height:800vh;background:#332C25">
+<sc-for list="{{projects}}" as="st" hint-placeholder-count="8">
+<div class="workStop" aria-hidden="true" style="position:absolute;left:0;width:1px;height:1px;top:{{st.stopTop}}"></div>
+</sc-for>
+<div class="workStage" style="position:sticky;top:0;min-height:560px;overflow:hidden;background:#332C25">
+<div class="workRow" style="display:flex;height:100%;will-change:transform">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="8">
+<div style="position:relative;flex:0 0 100%;height:100%;overflow:hidden">
+<img src="{{p.img}}" alt="{{p.name}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{p.pos}};display:block">
+<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(36,30,24,0.78) 0%,rgba(36,30,24,0.34) 36%,rgba(36,30,24,0) 62%)"></div>
+<div class="workTxt" style="position:absolute;left:0;right:0;bottom:0;padding:0 56px 96px;display:flex;flex-direction:column;gap:14px;max-width:760px;color:#F3EDE3">
+<p style="font-family:Jost,sans-serif;font-size:13px;letter-spacing:0.08em;color:#EAE1D3">{{p.place}}</p>
+<h3 class="dispF" style="font-family:Jost,sans-serif;font-weight:300;font-size:clamp(34px,4.6vw,60px);line-height:1.1">{{p.name}}</h3>
+<p style="font-size:18px;line-height:28px;color:#EAE1D3;max-width:560px">{{p.text}}</p>
+<a class="viewBtn" href="{{p.href}}" style="align-self:flex-start;margin-top:10px;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 22px;border:1px solid rgba(243,237,227,0.7);border-radius:999px;font-family:Jost,sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;color:#F3EDE3">View project <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</sc-for>
+</div>
+<p class="workLabel" style="position:absolute;left:56px;top:96px;z-index:5;margin:0;font-family:Jost,sans-serif;font-size:11.5px;line-height:14px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#FBF8F3;text-shadow:0 1px 2px rgba(0,0,0,0.6),0 0 14px rgba(0,0,0,0.55);transition:color .5s ease,text-shadow .5s ease;pointer-events:none">Selected projects &nbsp;·&nbsp; New build and retrofit</p>
+<div class="workNav" style="position:absolute;right:56px;bottom:56px;display:flex;gap:14px;align-items:center;color:#F3EDE3;font-family:Jost,sans-serif;font-size:12px;letter-spacing:0.2em">
+<button type="button" class="navArrow" aria-label="Previous project" onClick="{{prevProj}}" disabled="{{atFirst}}" style="width:52px;height:52px;border-radius:50%;border:1px solid rgba(243,237,227,0.7);background:transparent;color:#F3EDE3;display:flex;align-items:center;justify-content:center;opacity:{{prevOp}}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"></path></svg></button>
+<button type="button" class="navArrow" aria-label="Next project" onClick="{{nextProj}}" disabled="{{atLast}}" style="width:52px;height:52px;border-radius:50%;border:1px solid rgba(243,237,227,0.7);background:transparent;color:#F3EDE3;display:flex;align-items:center;justify-content:center;opacity:{{nextOp}}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></button>
+</div>
+</div>
+</section>
+
+<!-- FOUNDERS -->
+<section id="founders" class="secFound" style="padding:128px 24px 72px;background:#F3EDE3">
+<div class="rise" style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:720px;margin:0 auto;align-items:center;text-align:center">
+<div class="foundHead" style="display:grid;justify-items:center"><h2 class="fh1 hH2" style="font-family:Jost,sans-serif;font-weight:300;font-size:40px;line-height:46px;grid-area:1/1;text-align:center">Who we are</h2><h2 class="fh2 hH2" style="font-family:Jost,sans-serif;font-weight:300;font-size:40px;line-height:46px;grid-area:1/1;text-align:center;opacity:0">What each of us brings</h2></div>
+</div>
+<div class="foundRow" style="display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 min(320px,100%);min-width:0;display:flex;flex-direction:column;gap:20px">
+<div class="imgSlot" style="border-radius:14px;aspect-ratio:4/5;overflow:hidden"><img src="images/47b2a05086ca137dfaebb491bd66347b.jpg" alt="Sara Stojkanović" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div>
+<h3 class="nameIn nm" style="font-family:Newsreader,Georgia,serif;font-weight:400;font-size:34px;line-height:40px;letter-spacing:0.005em">Sara Stojkanović</h3>
+<p style="color:#6B6156">With roots in Montenegro, Sara brings years of expertise in wellness retreat and resort design in Asia and Africa. Her background at Snøhetta and leadership in grassroots humanitarian development across East Africa inform a close reading of people, landscape and spatial conditions for safety and rest.</p>
+</div>
+<div style="flex:1 1 min(320px,100%);min-width:0;display:flex;flex-direction:column;gap:20px">
+<div class="imgSlot" style="border-radius:14px;aspect-ratio:4/5;overflow:hidden"><img src="images/2747b7d0a25c4b15fffbdeadec624fac.jpg" alt="Ajmal Majeed" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div>
+<h3 class="nameIn nm" style="font-family:Newsreader,Georgia,serif;font-weight:400;font-size:34px;line-height:40px;letter-spacing:0.005em">Ajmal Majeed</h3>
+<p style="color:#6B6156">Originally from India and raised in Dubai, Ajmal has designed resort master plans, hospitality venues and campuses across the Gulf, North Africa, Europe and the US. At Āste he brings the data and the discipline: reading how people use a place, and turning it into longer stays, calmer plans and new revenue.</p>
+</div>
+</div>
+<div style="max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:12px">
+<p class="nameIn" style="color:#6B6156;animation-range:entry 40% cover 48%">The lineage of Āste traces back to Italy, during an advanced mentorship programme with Pritzker Prize laureates. One of us starts from how a place feels, the other from how it works and performs.</p>
+<img class="nameIn" src="images/0c4ed08cbd375dd306f0db0b1ed3f1fd.svg" alt="Map of places where our team has previously worked" style="display:block;width:min(940px,calc(100vw - 48px));height:auto;margin-top:36px;animation-range:entry 30% cover 40%">
+</div>
+</div>
+</section>
+
+<!-- SERVICES: moves on with the scroll -->
+<section id="services" class="secSvc" style="background:#F3EDE3;padding:64px 32px 72px">
+<div class="rise" style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column">
+<h2 class="svcH hH2" style="text-align:center;white-space:nowrap;font-family:Jost,sans-serif;font-weight:300;font-size:clamp(17px,3.1vw,44px);line-height:1.2;letter-spacing:0.01em;color:#332C25">Wellness as the organising idea, at every scale.</h2>
+<div class="svcGrid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(28px,3.4vw,52px);margin-top:80px">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;min-width:0">
+<p style="font-family:Jost,sans-serif;font-weight:300;font-size:56px;line-height:1;letter-spacing:0;color:#332C25">{{s.num}}</p>
+<h3 style="margin-top:16px;font-family:Jost,sans-serif;font-weight:400;font-size:clamp(16px,1.4vw,19px);line-height:1.3;color:#332C25;white-space:nowrap">{{s.name}}</h3>
+<p style="margin-top:20px;font-size:18px;line-height:1.4;color:#332C25;flex:1 1 auto">{{s.text}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- EVIDENCE BASED DESIGN -->
+<section id="datadesign" class="secData" style="padding:72px 24px 150px;background:#F3EDE3;text-align:center">
+<div class="rise" style="max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:28px;align-items:center">
+<h2 class="hH2" style="font-family:Jost,sans-serif;font-weight:300;font-size:clamp(32px,4.6vw,52px);line-height:1.14;letter-spacing:0.01em">Evidence based design for a new era of wellness and longevity</h2>
+<p style="max-width:640px;font-size:21px;line-height:33px;color:#6B6156">Wellness now belongs to the whole property, and longevity is what guests increasingly come for. We design from evidence: how people move, pause and return, read as anonymous patterns of space, so a plan earns its place before it is built.</p>
+<p style="font-family:Jost,sans-serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#A39279;line-height:20px;margin-top:8px">Private commissions for owners, operators and developers</p>
+</div>
+</section>
+
+<!-- MEASURED -->
+<section id="measured" class="secMeas" style="padding:104px 24px 48px;background:#EAE1D3">
+<div class="rise" style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:760px;margin:0 auto;align-items:center;text-align:center">
+<h2 class="hH2" style="font-family:Jost,sans-serif;font-weight:300;font-size:40px;line-height:46px">What the movement of people is worth</h2>
+<p style="color:#6B6156;font-size:21px;line-height:33px">We study how people walk, pause and gather in a place, never who they are or how they feel. Anonymous counts of circulation, footfall and dwell time show where a plan loses revenue and where it could earn more.</p>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<div style="flex:1 1 min(280px,100%);min-width:0;background:#F3EDE3;border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:16px">
+<p style="font-family:Jost,sans-serif;font-weight:300;font-size:44px;line-height:48px">1.3%</p>
+<p>more sales for every 1% longer people stay. Measured in a UK shopping centre from anonymous movement signals. It is a retail finding, and the logic carries to lounges, shops and dining rooms.</p>
+<p style="font-size:15px;line-height:23px;color:#6B6156">Path Intelligence, 2007, reported by Retail Sensing</p>
+</div>
+<div style="flex:1 1 min(280px,100%);min-width:0;background:#F3EDE3;border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:16px">
+<p style="font-family:Jost,sans-serif;font-weight:300;font-size:44px;line-height:48px">$257,000</p>
+<p>average yearly spa revenue per treatment room in luxury hotels, against $111,000 in upper upscale hotels. How full each room is, and how easily guests reach it, decides where a spa lands.</p>
+<p style="font-size:15px;line-height:23px;color:#6B6156">HVS Performance Report, Spa Department, 2019</p>
+</div>
+<div style="flex:1 1 min(280px,100%);min-width:0;background:#F3EDE3;border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:16px">
+<p style="font-family:Jost,sans-serif;font-weight:300;font-size:44px;line-height:48px">3.4%</p>
+<p>of total hotel revenue came from the spa in 2024, and 4.2% at luxury hotels. Spaces that guests find, linger in and return to are how a spa beats that average.</p>
+<p style="font-size:15px;line-height:23px;color:#6B6156">CBRE hotel spa benchmarks, 2024</p>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+<div class="calcCard" style="flex:1.2 1 min(420px,100%);min-width:0;background:#F3EDE3;border-radius:14px;padding:40px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h3 style="font-family:Jost,sans-serif;font-weight:400;font-size:26px;line-height:32px">Try the arithmetic</h3>
+<p style="color:#6B6156;font-size:15px;line-height:23px">Move the sliders to match a property. The benchmarks above are the starting point, and a movement study replaces them with the property's own numbers.</p>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" onClick="{{segLux}}" aria-pressed="{{luxOn}}" style="background:{{luxBg}};color:#332C25;border:1px solid #A39279;border-radius:999px;padding:10px 22px;font-family:Jost,sans-serif;font-size:13px;letter-spacing:0.04em">Luxury, $257,000 a room</button>
+<button type="button" onClick="{{segUp}}" aria-pressed="{{upOn}}" style="background:{{upBg}};color:#332C25;border:1px solid #A39279;border-radius:999px;padding:10px 22px;font-family:Jost,sans-serif;font-size:13px;letter-spacing:0.04em">Upper upscale, $111,000 a room</button>
+</div>
+<label style="display:flex;flex-direction:column;gap:8px;font-family:Jost,sans-serif;font-size:14px;letter-spacing:0.04em"><span>Treatment rooms: {{rooms}}</span><input type="range" min="2" max="24" step="1" value="{{rooms}}" onInput="{{onRooms}}" style="width:100%;accent-color:#A39279"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-family:Jost,sans-serif;font-size:14px;letter-spacing:0.04em"><span>Spa revenue gained by better circulation and booking flow: {{lift}}%</span><input type="range" min="0" max="20" step="1" value="{{lift}}" onInput="{{onLift}}" style="width:100%;accent-color:#A39279"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-family:Jost,sans-serif;font-size:14px;letter-spacing:0.04em"><span>Yearly revenue from lounges, shops and dining along guest routes: {{zoneText}}</span><input type="range" min="1" max="12" step="0.5" value="{{zone}}" onInput="{{onZone}}" style="width:100%;accent-color:#A39279"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-family:Jost,sans-serif;font-size:14px;letter-spacing:0.04em"><span>Longer stay in those spaces: {{dwell}}%</span><input type="range" min="0" max="10" step="1" value="{{dwell}}" onInput="{{onDwell}}" style="width:100%;accent-color:#A39279"></label>
+</div>
+<div class="calcCard" style="flex:1 1 min(320px,100%);min-width:0;background:#D5C5AC;border-radius:14px;padding:40px;display:flex;flex-direction:column;gap:20px;justify-content:center">
+<p style="font-family:Jost,sans-serif;font-size:14px;letter-spacing:0.04em">Additional revenue a year</p>
+<p class="bigNum" style="font-family:Jost,sans-serif;font-weight:300;font-size:64px;line-height:68px">{{total}}</p>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:17px;line-height:26px"><p>Spa: {{spaGain}}</p><p>Lounges, shops and dining: {{dwellGain}}</p></div>
+<p style="font-size:15px;line-height:23px;color:#4A4239">An illustration, not a forecast. It applies the published figures above to the numbers you set. Dwell gains use the 1.3 to 1 relationship from the shopping centre study.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- VALUES -->
+<section class="valuesBg secVal" style="padding:80px 24px 64px;text-align:center">
+<p class="lit" style="max-width:820px;margin:0 auto;font-size:clamp(26px,3.4vw,38px);line-height:1.35">The most exceptional commissions leave a legacy beyond themselves.</p>
+<p style="max-width:640px;margin:28px auto 0;font-size:19px;line-height:30px;color:#4A4239">Every Āste commission contributes to locally led initiatives in East Africa, extending our commitment to quality of life beyond the properties we design.</p>
+<div class="legacyRow" style="max-width:1080px;margin:56px auto 0;display:flex;flex-wrap:wrap;gap:20px;text-align:left">
+<figure style="flex:1 1 min(260px,100%);min-width:0;margin:0"><img src="images/68013e031ef5bf0f2859d68ea0a38f18.jpg" alt="Children learning to count in an early years classroom" style="display:block;width:100%;aspect-ratio:1.74/1;object-fit:cover"><figcaption style="margin-top:10px;font-family:Jost,sans-serif;font-size:13px;letter-spacing:0.08em;line-height:20px;color:#332C25">Early childhood development and nutrition</figcaption></figure>
+<figure style="flex:1 1 min(260px,100%);min-width:0;margin:0"><img src="images/5b3e8dd8ca5d9de936ae71d769daf545.jpg" alt="Women beading together" style="display:block;width:100%;aspect-ratio:1.74/1;object-fit:cover"><figcaption style="margin-top:10px;font-family:Jost,sans-serif;font-size:13px;letter-spacing:0.08em;line-height:20px;color:#332C25">Women’s economic empowerment</figcaption></figure>
+<figure style="flex:1 1 min(260px,100%);min-width:0;margin:0"><img src="images/01b81ea6ec884d3cdf53b6d353691513.jpg" alt="A community gathered in a timber roofed round house" style="display:block;width:100%;aspect-ratio:1.74/1;object-fit:cover"><figcaption style="margin-top:10px;font-family:Jost,sans-serif;font-size:13px;letter-spacing:0.08em;line-height:20px;color:#332C25">Regenerative design and safe housing</figcaption></figure>
+</div>
+<blockquote style="max-width:1060px;margin:56px auto 0;padding:0">
+<p class="lit" style="font-size:clamp(18px,1.6vw,20.5px);line-height:1.55;color:#332C25;text-wrap:balance">“Consistently demonstrated integrity and genuine respect for local leadership. Their work continues to create lasting impact because it is driven by the needs and aspirations of the communities served.”</p>
+<footer style="margin-top:18px;font-family:Jost,sans-serif;font-size:11.5px;letter-spacing:0.12em;line-height:19px;text-transform:uppercase;color:#4A4239">Selina Nkoile, Founder, Nashipai Maasai Community Projects, and 2025 UNESCO Prize for Girls’ and Women’s Education</footer>
+</blockquote>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="secContact" style="background:#F3EDE3;color:#332C25;padding:56px 24px 120px;text-align:center">
+<div style="max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:24px;align-items:center">
+<h2 class="hH2" style="font-family:Jost,sans-serif;font-weight:300;font-size:44px;line-height:52px;color:#332C25">Let’s design time back.</h2>
+<p style="font-size:21px;line-height:33px;color:#6B6156">Discuss a private commission or strategic partnership.</p>
+<a href="mailto:hello@asteatelier.com" style="font-family:Jost,sans-serif;font-size:19px;letter-spacing:0.04em;color:#332C25;border-bottom:1px solid #A39279;padding-bottom:4px">hello@asteatelier.com</a>
+<p style="font-family:Jost,sans-serif;font-size:13px;letter-spacing:0.12em;color:#6B6156;line-height:22px">Tivat, Montenegro  ·  London, United Kingdom</p>
+</div>
+</section>
+<footer style="background:#F3EDE3;color:#6B6156;padding:0 24px 48px;text-align:center;font-family:Jost,sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase"><img src="images/logo.svg" alt="āste" style="display:block;margin:0 auto 14px;width:84px;height:auto;filter:brightness(0);opacity:0.75">atelier</footer>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":15500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { svc: 0, proj: 0, rooms: 12, seg: 'lux', lift: 5, zone: 4, dwell: 5 };
+  }
+  componentDidMount() {
+    this._cur = 0; this._tgt = 0;
+    const q = (s) => document.querySelector(s);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const calc = () => {
+      const v = q('.heroVid'), t = q('.heroTrack');
+      if (!v || !t) return;
+      const r = t.getBoundingClientRect();
+      const span = Math.max(1, r.height - window.innerHeight);
+      const p = reduce ? 1 : Math.min(1, Math.max(0, -r.top / span));
+      this._tgt = p * (v.duration || 10) * 0.995;
+      const st = q('.svcTrack');
+      if (st) {
+        const sr = st.getBoundingClientRect();
+        const sp = Math.min(1, Math.max(0, -sr.top / Math.max(1, sr.height - window.innerHeight)));
+        const idx = Math.min(3, Math.floor(sp * 4 - 0.0001));
+        const want = Math.max(0, idx);
+        if (this.state.svc !== want) this.setState({ svc: want });
+      }
+      const fhd = q('.foundHead');
+      if (fhd) {
+        const hr = fhd.getBoundingClientRect();
+        const t = hr.top / window.innerHeight;
+        const m = reduce ? 1 : Math.min(1, Math.max(0, (0.58 - t) / 0.18));
+        const e1 = q('.fh1'), e2 = q('.fh2');
+        if (e1) { e1.style.opacity = String(1 - m); e1.style.filter = 'blur(' + (m * 8 * (window.innerWidth <= 720 ? 0 : 1)).toFixed(1) + 'px)'; e1.style.transform = 'translateY(' + (-m * 14).toFixed(1) + 'px)'; }
+        if (e2) { e2.style.opacity = String(m); e2.style.filter = 'blur(' + ((1 - m) * 8 * (window.innerWidth <= 720 ? 0 : 1)).toFixed(1) + 'px)'; e2.style.transform = 'translateY(' + ((1 - m) * 14).toFixed(1) + 'px)'; }
+      }
+      const lg = q('.heroLogo'); if (lg) { const e = reduce ? 1 : Math.min(1, p / 0.14); lg.style.opacity = String(0.55 + 0.45 * e); lg.style.filter = 'brightness(0) invert(1) drop-shadow(0 1px 8px rgba(0,0,0,0.35)) blur(' + ((1 - e) * 6 * (window.innerWidth <= 720 ? 0 : 1)).toFixed(1) + 'px)'; }
+      const tg = q('.heroTag'); if (tg) tg.style.opacity = String(reduce ? 1 : Math.min(1, Math.max(0, (p - 0.78) / 0.14)));
+      const cue = q('.heroCue'); if (cue) cue.style.opacity = p < 0.03 ? '1' : '0';
+      const wt = q('.wTrack');
+      if (wt) {
+        const wr = wt.getBoundingClientRect();
+        const wp = reduce ? 1 : Math.min(1, Math.max(0, -wr.top / Math.max(1, wr.height - window.innerHeight)));
+        ['.w1', '.w2', '.w3', '.w4'].forEach((c, i) => {
+          const el = q(c); if (!el) return;
+          const l = reduce ? 1 : Math.min(1, Math.max(0, (wp - (0.06 + i * 0.22)) / 0.26));
+          const e = 0.5 - 0.5 * Math.cos(Math.PI * l);
+          el.style.opacity = String(e);
+          el.style.transform = 'translateY(' + ((1 - e) * 22).toFixed(1) + 'px)';
+          el.style.filter = (i === 3 ? 'brightness(0) invert(1) ' : '') + 'blur(' + ((1 - e) * 12).toFixed(1) + 'px)';
+        });
+        const ql = q('.qLine');
+        if (ql) { const f = reduce ? 0 : Math.min(1, Math.max(0, (wp - 0.03) / 0.14)); ql.style.opacity = String(1 - f); ql.style.filter = 'blur(' + (f * 8 * (window.innerWidth <= 720 ? 0 : 1)).toFixed(1) + 'px)'; ql.style.transform = 'translateY(' + (-f * 14).toFixed(1) + 'px)'; }
+      }
+      const wk = q('.workTrack'), row = q('.workRow');
+      if (wk && row) {
+        const kr = wk.getBoundingClientRect();
+        const n = this._nProj || 8;
+        const kp = Math.min(1, Math.max(0, -kr.top / Math.max(1, kr.height - window.innerHeight)));
+        row.style.transform = 'translateX(' + (-kp * (n - 1) * 100).toFixed(3) + '%)';
+        const ki = Math.round(kp * (n - 1));
+        if (this.state.proj !== ki) this.setState({ proj: ki });
+      }
+      const wl = q('.workLabel');
+      if (wl) {
+        const im = document.querySelectorAll('#work .workRow img')[this.state.proj];
+        let lum = null;
+        try {
+          if (im && im.naturalWidth) {
+            const c = this._wc || (this._wc = document.createElement('canvas'));
+            c.width = 32; c.height = 8;
+            const cx = c.getContext('2d', { willReadFrequently: true });
+            cx.drawImage(im, 0, 0, im.naturalWidth * 0.5, im.naturalHeight * 0.18, 0, 0, 32, 8);
+            const d = cx.getImageData(0, 0, 32, 8).data; let s = 0;
+            for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+            lum = s / (d.length / 4) / 255;
+          }
+        } catch (e) {}
+        const light = lum !== null && lum > 0.55;
+        wl.style.color = light ? '#332C25' : '#FBF8F3';
+        wl.style.textShadow = light ? '0 0 12px rgba(251,248,243,0.7)' : '0 1px 2px rgba(0,0,0,0.6),0 0 14px rgba(0,0,0,0.55)';
+      }
+      const bar = q('.topbar');
+      if (bar) {
+        const hy = 34;
+        const inR = (el) => { if (!el) return false; const b = el.getBoundingClientRect(); return b.top <= hy && b.bottom > hy; };
+        const sampleTop = (el) => {
+          try {
+            const sw = el.videoWidth || el.naturalWidth, sh = el.videoHeight || el.naturalHeight;
+            if (!sw || !sh) return null;
+            const c = this._lc || (this._lc = document.createElement('canvas'));
+            c.width = 48; c.height = 8;
+            const cx = c.getContext('2d', { willReadFrequently: true });
+            cx.drawImage(el, 0, 0, sw, sh * 0.12, 0, 0, 48, 8);
+            const d = cx.getImageData(0, 0, 48, 8).data;
+            let s = 0; for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+            return s / (d.length / 4) / 255;
+          } catch (e) { return null; }
+        };
+        let dark = false;
+        if (inR(q('.heroTrack'))) { const hv = q('.heroVid'); const l = hv ? sampleTop(hv) : null; dark = l !== null && l < 0.42; }
+        else if (inR(q('.wTrack'))) dark = true;
+        else if (inR(q('#work'))) {
+          const act = document.querySelectorAll('#work .workRow img')[this.state.proj] || null;
+          const l = act ? sampleTop(act) : null; dark = l === null ? true : l < 0.45;
+        }
+        bar.style.color = dark ? '#F3EDE3' : '#332C25';
+        bar.style.background = (r.bottom < window.innerHeight * 0.6 && !dark) ? 'rgba(243,237,227,0.9)' : 'transparent';
+        const hl = q('.hdrLogo'); if (hl) { hl.style.filter = dark ? 'brightness(0) invert(1)' : 'brightness(0)'; const ht = q('.heroTrack'); const past = !ht || ht.getBoundingClientRect().bottom <= bar.getBoundingClientRect().bottom + 1; hl.style.opacity = past ? '0.9' : '0'; hl.style.visibility = past ? 'visible' : 'hidden'; }
+      }
+    };
+    this._calc = calc;
+    window.addEventListener('scroll', calc, true);
+    window.addEventListener('resize', calc);
+    const tick = () => {
+      const v = q('.heroVid');
+      if (v && v.tagName === 'VIDEO') {
+        v.muted = true;
+        if (!v.paused) v.pause();
+        if (v.readyState >= 1) {
+          this._cur += (this._tgt - this._cur) * 0.12;
+          if (Math.abs(v.currentTime - this._cur) > 0.015) v.currentTime = this._cur;
+        }
+      }
+      this._raf = requestAnimationFrame(tick);
+    };
+    tick();
+    calc();
+    // cursor glow: rests while moving, breathes (4s in, 6s out) once the cursor is still
+    this._mx = -999; this._my = -999; this._gx = -999; this._gy = -999; this._last = performance.now(); this._seen = false;
+    const onMove = (e) => { this._mx = e.clientX; this._my = e.clientY; this._last = performance.now(); this._hov = !!(e.target && e.target.closest && e.target.closest('a,button,input,label')); this._out = false; if (!this._seen) { this._seen = true; this._gx = this._mx; this._gy = this._my; } };
+    this._onMove = onMove;
+    window.addEventListener('mousemove', onMove, true);
+    this._onLeave = () => { this._out = true; };
+    document.documentElement.addEventListener('mouseleave', this._onLeave);
+    this._tx = -999; this._ty = -999;
+    const mix = (a, b, t) => a + (b - a) * t;
+    const cols = [[214, 190, 160], [226, 190, 168], [200, 188, 166], [220, 200, 170]];
+    const glowTick = () => {
+      const g = q('.cursorGlow');
+      const rg = q('.curRing'), tr = q('.curTrail');
+      if (rg && tr && this._seen) {
+        if (this._tx < -900) { this._tx = this._mx; this._ty = this._my; }
+        this._tx += (this._mx - this._tx) * (reduce ? 1 : 0.085); this._ty += (this._my - this._ty) * (reduce ? 1 : 0.085);
+        rg.style.transform = 'translate(' + this._mx.toFixed(1) + 'px,' + this._my.toFixed(1) + 'px)' + (this._hov ? ' scale(1.7)' : '');
+        const idle2 = (performance.now() - this._last) / 1000;
+        const k2 = Math.min(1, Math.max(0, (idle2 - 1.2) / 2));
+        const ph2 = Math.max(0, idle2 - 1.2) % 10;
+        const br2 = ph2 < 4 ? 0.5 - 0.5 * Math.cos(Math.PI * (ph2 / 4)) : 0.5 + 0.5 * Math.cos(Math.PI * ((ph2 - 4) / 6));
+        const grow = reduce ? 0 : k2 * br2;
+        tr.style.transform = 'translate(' + this._tx.toFixed(1) + 'px,' + this._ty.toFixed(1) + 'px) scale(' + ((this._hov ? 1.5 : 1) * (1 + 2.2 * grow)).toFixed(3) + ')';
+        tr.style.filter = 'blur(' + (3 + 5 * grow).toFixed(1) + 'px)';
+        rg.style.opacity = this._out ? '0' : '1'; tr.style.opacity = this._out ? '0' : String((1 - 0.25 * grow).toFixed(3));
+      }
+      if (g && this._seen && !reduce) {
+        const now = performance.now();
+        const idle = (now - this._last) / 1000;
+        const k = Math.min(1, Math.max(0, (idle - 1.8) / 2.5));
+        const ph = Math.max(0, idle - 1.8) % 10;
+        const br = ph < 4 ? 0.5 - 0.5 * Math.cos(Math.PI * (ph / 4)) : 0.5 + 0.5 * Math.cos(Math.PI * ((ph - 4) / 6));
+        const b = k * br;
+        this._gx += (this._mx - this._gx) * 0.12; this._gy += (this._my - this._gy) * 0.12;
+        const cyc = Math.floor(Math.max(0, idle - 1.8) / 10);
+        const c1 = cols[cyc % cols.length], c2 = cols[(cyc + 1) % cols.length];
+        const ct = br;
+        const col = [0, 1, 2].map((i) => Math.round(mix(c1[i], c2[i], ct)));
+        const scale = 0.55 + 0.75 * b;
+        g.style.transform = 'translate(' + this._gx.toFixed(1) + 'px,' + this._gy.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+        g.style.opacity = String((0.05 + 0.2 * b).toFixed(3));
+        g.style.background = 'radial-gradient(circle,rgba(' + col.join(',') + ',0.9) 0%,rgba(' + col.join(',') + ',0.45) 38%,rgba(' + col.join(',') + ',0) 70%)';
+      }
+      this._graf = requestAnimationFrame(glowTick);
+    };
+    glowTick();
+    this._goProj = (k) => {
+      const stops = document.querySelectorAll('.workStop');
+      const t = stops[Math.max(0, Math.min(stops.length - 1, k))];
+      if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    };
+    this._onKey = (e) => {
+      const wk = q('.workTrack'); if (!wk) return;
+      const r = wk.getBoundingClientRect();
+      if (r.top > 0 || r.bottom < window.innerHeight) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); this._goProj(this.state.proj + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); this._goProj(this.state.proj - 1); }
+    };
+    document.addEventListener('keydown', this._onKey);
+    const mb = q('.menuBtn'), tb = q('.topbar');
+    if (mb && tb) {
+      const setMenu = (o) => { tb.classList.toggle('open', o); document.documentElement.classList.toggle('navOpen', o); mb.setAttribute('aria-expanded', o ? 'true' : 'false'); mb.textContent = o ? 'Close' : 'Menu'; };
+      mb.addEventListener('click', () => setMenu(!tb.classList.contains('open')));
+      document.querySelectorAll('.topNav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    }
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._calc, true);
+    window.removeEventListener('resize', this._calc);
+    cancelAnimationFrame(this._raf);
+    clearInterval(this._slide);
+    cancelAnimationFrame(this._graf);
+    window.removeEventListener('mousemove', this._onMove, true);
+    if (this._onKey) document.removeEventListener('keydown', this._onKey);
+    document.documentElement.removeEventListener('mouseleave', this._onLeave);
+  }
+  renderVals() {
+    const s = this.state;
+    const services = [
+      { num: '01', name: 'Wellness Concept & Strategy', img: 'images/27df79f00510f1b8c1c09b73e3b97b9f.jpg', pos: '50% 50%', tag: 'You receive: concept, programme and positioning', text: 'Defining a distinctive property concept, market positioning and spatial programme.' },
+      { num: '02', name: 'Integrated Design Delivery', img: 'images/7f913851d50d48de51ced561361bd408.jpg', pos: '50% 50%', tag: 'You receive: one team from first sketch to opening', text: 'Masterplanning, landscape, architecture and interiors, from concept to delivery.' },
+      { num: '03', name: 'Post-Occupancy Evaluation', img: 'images/6982563c2e729eecd3f9ea0b2d5aa5c9.jpg', pos: '50% 50%', tag: 'You receive: a wellness audit with a phased plan', text: 'Assessing operating properties for experience, spatial utilisation and op-efficiency improvements.' },
+      { num: '04', name: 'Development Assessment', img: 'images/e21f1d2817d2d79da31515a504f4dc42.jpg', pos: '50% 50%', tag: 'You receive: the business case behind design', text: 'Assessing design implications for revenue potential, operating costs and investment returns.' }
+    ].map((x, i) => ({ ...x, on: s.svc === i, op: s.svc === i ? 1 : 0, bg: s.svc === i ? '#F3EDE3' : 'transparent', col: s.svc === i ? '#332C25' : '#8A7F70' }));
+    const projects = [
+      { name: 'HoP Eco Wellness Village', place: 'Bali, Indonesia', img: 'images/b34c0b27d422435dee945cd8f4dd4623.jpg', pos: '50% 50%', text: 'A resort and eco wellness village planned around movement, rest and nature, developed in collaboration with The Padel Retreat.', href: 'hop-bali.html' },
+      { name: 'Lamu Retreat', place: 'Lamu Island, Kenya', img: 'images/76ce550fbd7189df053159016993667e.jpg', pos: '50% 50%', text: 'A coastal retreat on the Swahili coast, terraced down to the sea. Wellness runs through every floor and out into the gardens and terraces, with authentic Swahili architectural elements and materials integrated across the property.', href: 'lamu.html' },
+      { name: 'Boutique Wellness Retreat', place: 'Montenegro, confidential site', img: 'images/0e2b0f4bae65217031332b46cbeebab5.jpg', pos: '50% 60%', text: 'A mountain resort close to a national park, built with traditional Montenegrin materials and restored buildings. Thermal areas and the guest journey are woven into the surrounding nature.', href: 'montenegro.html' },
+      { name: 'Wayanad Sanctuary', place: 'Wayanad, Kerala, India', img: 'images/2b0cf567184e762b624bedd125bf5d98.jpg', pos: '50% 50%', text: 'An eco wellness resort for a boutique hotel in the Western Ghats: shingled pavilions, still pools and treatment rooms set within the rainforest.', href: 'wayanad.html' },
+      { name: 'Sanur Villas', place: 'Sanur Kauh, Bali', img: 'images/1395baa9482816af78d5a22f0e2cbdfb.jpg', pos: '50% 50%', text: 'Landscape and interior design of two villas for mindful and private living, with integrated wellness for gym, movement and rest.', href: 'sanur.html' },
+      { name: 'Private Estate, Sayan', place: 'Bali, Indonesia', img: 'images/04b2de2c486859477d52fbef0497d7ba.jpg', pos: '50% 45%', text: 'Landscape and interior design for the restoration of a 200 year old Balinese villa into a private estate for recovery and rest.', href: 'sayan.html' },
+      { name: 'The Chedi Ras Al Hadd', place: 'Ras Al Hadd, Oman  ·  Collaborative project', img: 'images/364dc1f6ebafa24093e4ae7637137d32.jpg', pos: '50% 50%', text: 'A beachfront resort of 250 rooms at the entrance to the Gulf of Oman, part of the Diar Ras Al Hadd eco themed tourism development.', href: 'chedi.html' },
+      { name: 'Sonara Glamping', place: 'United Arab Emirates  ·  Collaborative project', img: 'images/640217c5f2a7ce77f68a1b9d6c8483d1.jpg', pos: '50% 60%', text: 'Desert glamping in low curved shells, half buried in the dunes, with interiors made for sleep after the heat.', href: 'sonara.html' }
+    ].map((x, i) => ({ ...x, stopTop: (i * 100) + 'vh' }));
+    this._nProj = projects.length;
+    const pill = (x) => (x ? '#D5C5AC' : 'transparent');
+    const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    const perRoom = s.seg === 'lux' ? 257000 : 111000;
+    const spaGain = s.rooms * perRoom * (s.lift / 100);
+    const dwellGain = s.zone * 1000000 * (s.dwell / 100) * 1.3;
+    return {
+      services, svc: services[s.svc], projects, proj: projects[s.proj],
+      projCount: String(s.proj + 1).padStart(2, '0') + ' / ' + String(projects.length).padStart(2, '0'),
+      atFirst: s.proj === 0, atLast: s.proj === projects.length - 1, prevOp: s.proj === 0 ? 0.3 : 1, nextOp: s.proj === projects.length - 1 ? 0.3 : 1,
+      prevProj: () => this._goProj && this._goProj(s.proj - 1), nextProj: () => this._goProj && this._goProj(s.proj + 1),
+      rooms: s.rooms, lift: s.lift, zone: s.zone, dwell: s.dwell,
+      zoneText: '$' + s.zone.toFixed(1) + ' million',
+      luxOn: s.seg === 'lux', upOn: s.seg === 'up', luxBg: pill(s.seg === 'lux'), upBg: pill(s.seg === 'up'),
+      segLux: () => this.setState({ seg: 'lux' }), segUp: () => this.setState({ seg: 'up' }),
+      onRooms: (e) => this.setState({ rooms: parseInt(e.target.value, 10) }),
+      onLift: (e) => this.setState({ lift: parseInt(e.target.value, 10) }),
+      onZone: (e) => this.setState({ zone: parseFloat(e.target.value) }),
+      onDwell: (e) => this.setState({ dwell: parseInt(e.target.value, 10) }),
+      spaGain: money(spaGain), dwellGain: money(dwellGain), total: money(spaGain + dwellGain)
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+</body>
+</html>
