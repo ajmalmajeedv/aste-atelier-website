@@ -21,6 +21,15 @@ img{max-width:100%}
 @keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
 @supports (animation-timeline:view()){.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:700px){
+.projNav{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:20px!important}
+.projNav a{margin-left:0!important;gap:12px!important;min-height:0!important;justify-content:center}
+.projNav a>span[style*="border-radius:50%"]{width:36px!important;height:36px!important;flex:0 0 36px!important}
+.projNav a>span[style*="border-radius:50%"] svg{width:14px;height:14px}
+.projNav span[style*="line-height:1.15"]{font-size:14px!important}
+.projNav span[style*="letter-spacing:0.2em"]{font-size:8px!important}
+.closing>p:first-child{white-space:nowrap;font-size:2vw!important;letter-spacing:0.14em!important}
+}
 main>section.spread,main>section.plate,main>section.rise,.projNav{max-width:1440px!important}
 .spread .body,.plate p[style*="max-width"]{font-size:16px!important;line-height:24px!important}
 .spread .body{max-width:360px!important}
@@ -60,6 +69,25 @@ main>section.spread:first-of-type{gap:28px!important}
 .plate>div[style*="align-items:flex-end"]{align-items:flex-start!important;gap:18px!important}
 .plate,.pair{gap:22px!important}
 }
+@media (max-width:700px){
+.projNav{margin-top:40px!important;padding-top:28px!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important}
+.projNav a:first-of-type{align-self:flex-start!important}.projNav a:last-of-type{align-self:flex-end!important}
+.projNav a{margin-left:0!important;gap:12px!important;min-height:0!important}
+.projNav a>span:has(svg){width:36px!important;height:36px!important;flex:0 0 36px!important}
+.projNav a>span:has(svg) svg{width:14px!important;height:14px!important}
+.projNav a>span:not(:has(svg))>span:first-child{font-size:8px!important;letter-spacing:0.18em!important}
+.projNav a>span:not(:has(svg))>span:last-child{font-size:14px!important}
+.closing{padding:64px 20px 56px!important}
+.closing>p:first-child{white-space:nowrap!important;font-size:2vw!important;letter-spacing:0.14em!important}
+.spread .body,.spread .body p{font-size:14px!important;line-height:21px!important}
+.plate p+p[style]{font-size:14px!important;line-height:21px!important}
+.spread .txt>div:first-child>p:last-child{font-size:18px!important}
+.spread .txt h1,.spread .txt h2{font-size:26px!important}
+}
+@media (max-width:700px){
+main>section.spread:first-of-type .pic{order:-1!important;margin:0 -20px!important;aspect-ratio:4/5!important;align-self:auto!important}
+main:has(>section.spread:first-of-type){padding-top:0!important}
+}
 </style>
 <style>#dc-root{display:contents}</style>
 </head>
@@ -71,7 +99,7 @@ main>section.spread:first-of-type{gap:28px!important}
 
 <header class="topbar" style="position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:22px 48px;background:rgba(251,248,243,0.92);font-family:Jost,sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500">
 <a href="./" style="min-height:44px;display:flex;align-items:center">All work</a>
-<a href="./" aria-label="āste, home" style="display:block;line-height:0"><img src="images/logo.svg" alt="āste" style="display:block;width:56px;height:auto;filter:brightness(0);opacity:0.9"></a>
+<a href="./" aria-label="āste, home" style="display:block;line-height:0"><img src="images/289fbfd88c0a1ad5f09d027e41871b9a.svg" alt="āste" style="display:block;width:56px;height:auto;filter:brightness(0);opacity:0.9"></a>
 <a class="cta" href="mailto:hello@asteatelier.com" style="min-height:44px;display:flex;align-items:center">Begin a conversation</a>
 </header>
 
@@ -98,7 +126,7 @@ main>section.spread:first-of-type{gap:28px!important}
 <a href="./" style="min-height:44px;display:flex;align-items:center;border-bottom:1px solid #A39279">Back to all work</a>
 <a href="mailto:hello@asteatelier.com" style="min-height:44px;display:flex;align-items:center;border-bottom:1px solid #A39279">Begin a conversation</a>
 </div>
-<img src="images/logo.svg" alt="āste" style="display:block;margin:48px auto 0;width:72px;height:auto;filter:brightness(0);opacity:0.75">
+<img src="images/ce25026f25d1cfad4b8b7cd27fda0075.svg" alt="āste" style="display:block;margin:48px auto 0;width:72px;height:auto;filter:brightness(0);opacity:0.75">
 </section>
 
 </main>
