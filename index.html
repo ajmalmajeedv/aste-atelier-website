@@ -441,8 +441,8 @@ class Component extends DCLogic {
         const t = hr.top / window.innerHeight;
         const m = reduce ? 1 : Math.min(1, Math.max(0, (0.58 - t) / 0.18));
         const e1 = q('.fh1'), e2 = q('.fh2');
-        if (e1) { e1.style.opacity = String(1 - m); e1.style.filter = 'blur(' + (m * 8 * (window.innerWidth <= 720 ? 0 : 1)).toFixed(1) + 'px)'; e1.style.transform = 'translateY(' + (-m * 14).toFixed(1) + 'px)'; }
-        if (e2) { e2.style.opacity = String(m); e2.style.filter = 'blur(' + ((1 - m) * 8 * (window.innerWidth <= 720 ? 0 : 1)).toFixed(1) + 'px)'; e2.style.transform = 'translateY(' + ((1 - m) * 14).toFixed(1) + 'px)'; }
+        if (e1) { e1.style.opacity = String(Math.max(0, 1 - m * 2)); e1.style.filter = 'blur(' + (m * 8 * (window.innerWidth <= 720 ? 0 : 1)).toFixed(1) + 'px)'; e1.style.transform = 'translateY(' + (-m * 14).toFixed(1) + 'px)'; }
+        if (e2) { e2.style.opacity = String(Math.max(0, m * 2 - 1)); e2.style.filter = 'blur(' + ((1 - m) * 8 * (window.innerWidth <= 720 ? 0 : 1)).toFixed(1) + 'px)'; e2.style.transform = 'translateY(' + ((1 - m) * 14).toFixed(1) + 'px)'; }
       }
       const lg = q('.heroLogo'); if (lg) { const e = reduce ? 1 : Math.min(1, p / 0.14); lg.style.opacity = String(0.55 + 0.45 * e); lg.style.filter = 'brightness(0) invert(1) drop-shadow(0 1px 8px rgba(0,0,0,0.35)) blur(' + ((1 - e) * 6 * (window.innerWidth <= 720 ? 0 : 1)).toFixed(1) + 'px)'; }
       const tg = q('.heroTag'); if (tg) tg.style.opacity = String(reduce ? 1 : Math.min(1, Math.max(0, (p - 0.78) / 0.14)));
@@ -517,7 +517,7 @@ class Component extends DCLogic {
           const l = act ? sampleTop(act) : null; dark = l === null ? true : l < 0.45;
         }
         bar.style.color = dark ? '#F3EDE3' : '#332C25';
-        bar.style.background = (r.bottom < window.innerHeight * 0.6 && !dark) ? 'rgba(243,237,227,0.9)' : 'transparent';
+        bar.style.background = (r.bottom < window.innerHeight * 0.6 && !dark) ? (window.innerWidth <= 720 ? '#F3EDE3' : 'rgba(243,237,227,0.9)') : 'transparent';
         const hl = q('.hdrLogo'); if (hl) { hl.style.filter = dark ? 'brightness(0) invert(1)' : 'brightness(0)'; const ht = q('.heroTrack'); const past = !ht || ht.getBoundingClientRect().bottom <= bar.getBoundingClientRect().bottom + 1; hl.style.opacity = past ? '0.9' : '0'; hl.style.visibility = past ? 'visible' : 'hidden'; }
       }
     };
