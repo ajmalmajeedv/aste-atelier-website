@@ -170,6 +170,21 @@ html.navOpen,html.navOpen body{overflow:hidden}
 .legacyRow figure{flex:1 1 100%!important}
 .legacyRow{gap:22px!important;margin-top:44px!important}
 }
+
+@media (max-width:720px){
+.calcCard{padding:18px!important;gap:14px!important;border-radius:12px!important}
+.calcCard+.calcCard{order:-1;position:sticky;top:66px;z-index:2;gap:4px!important;padding:14px 18px!important;box-shadow:0 8px 22px rgba(51,44,37,.14)}
+.calcCard+.calcCard>p:first-child{font-size:9.5px!important;line-height:14px!important;letter-spacing:.16em!important;text-transform:uppercase}
+.calcCard .bigNum{font-size:34px!important;line-height:38px!important}
+.calcCard+.calcCard>div{flex-direction:row!important;flex-wrap:wrap;gap:0 14px!important;font-size:12px!important;line-height:17px!important}
+.calcCard+.calcCard>p:last-child{font-size:9.5px!important;line-height:13px!important;margin-top:4px}
+.calcCard:first-child h3{font-size:18px!important;line-height:22px!important}
+.calcCard:first-child>div:first-child{gap:4px!important}
+.calcCard:first-child>div:first-child p{font-size:11.5px!important;line-height:16px!important}
+.calcCard button{font-size:10.5px!important;padding:6px 11px!important;letter-spacing:0!important}
+.calcCard label{font-size:11.5px!important;line-height:15px!important;gap:2px!important;letter-spacing:.02em!important}
+.calcCard input[type=range]{height:24px;margin:0}
+}
 </style>
 <style>#dc-root{display:contents}</style>
 </head>
@@ -409,7 +424,7 @@ class Component extends DCLogic {
     { const mq = window.matchMedia('(max-width:720px)');
       const sc = () => { if (!mq.matches) return;
         const els = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,a,span,li,blockquote,figcaption,div,button,footer,small,em,strong,cite,label')].reverse();
-        els.forEach(e => { if (e.dataset.fsk || e.closest('.workTxt')) return;
+        els.forEach(e => { if (e.dataset.fsk || e.closest('.calcCard,.workTxt')) return;
           if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
           const cs = getComputedStyle(e); const f = parseFloat(cs.fontSize); if (!f) return;
           e.dataset.fsk = '1';
