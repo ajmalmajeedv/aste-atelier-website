@@ -25,7 +25,6 @@ html{scroll-behavior:smooth}
 .valuesBg{background:linear-gradient(rgba(243,237,227,.5),rgba(243,237,227,.5)),url(images/20cad3a2bf6539a370a1bae254fb1f0a.jpg) center/cover no-repeat}
 @keyframes breathFill{0%{transform:scaleY(0)}40%{transform:scaleY(1)}100%{transform:scaleY(0)}}
 .breathFill{animation:breathFill 10s ease-in-out infinite;transform-origin:bottom}
-@media (prefers-reduced-motion:reduce){.breathBar{display:none}}
 .imgSlot{background:url(images/20cad3a2bf6539a370a1bae254fb1f0a.jpg) center/cover no-repeat #D5C5AC}
 @media (pointer:fine){html,body,*{cursor:none!important}}
 .curRing,.curTrail{position:fixed;left:0;top:0;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .5s ease}
@@ -38,7 +37,6 @@ html{scroll-behavior:smooth}
 @keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
 @keyframes lit{from{opacity:.18}to{opacity:1}}
 @supports (animation-timeline:view()){.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.lit{animation:lit linear both;animation-timeline:view();animation-range:entry 20% cover 42%}}
-@media (prefers-reduced-motion:reduce){.heroTrack{height:auto!important}.heroStage{position:relative!important;height:100vh!important}*{animation:none!important;transition:none!important}}
 
 html{-webkit-text-size-adjust:100%}
 img,video{max-width:100%}
@@ -421,7 +419,7 @@ class Component extends DCLogic {
       requestAnimationFrame(() => requestAnimationFrame(sc)); setTimeout(sc, 1200); }
     this._cur = 0; this._tgt = 0;
     const q = (s) => document.querySelector(s);
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = false;
     const calc = () => {
       const v = q('.heroVid'), t = q('.heroTrack');
       if (!v || !t) return;
