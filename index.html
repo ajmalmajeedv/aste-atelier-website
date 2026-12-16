@@ -403,6 +403,17 @@ class Component extends DCLogic {
     this.state = { svc: 0, proj: 0, rooms: 12, seg: 'lux', lift: 5, zone: 4, dwell: 5 };
   }
   componentDidMount() {
+    { const mq = window.matchMedia('(max-width:720px)');
+      const sc = () => { if (!mq.matches) return;
+        const els = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,a,span,li,blockquote,figcaption,div,button,footer,small,em,strong,cite,label')].reverse();
+        els.forEach(e => { if (e.dataset.fsk) return;
+          if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
+          const cs = getComputedStyle(e); const f = parseFloat(cs.fontSize); if (!f) return;
+          e.dataset.fsk = '1';
+          e.style.setProperty('font-size', Math.max(9, f * 0.82).toFixed(2) + 'px', 'important');
+          const lh = parseFloat(cs.lineHeight); if (lh) e.style.setProperty('line-height', Math.max(11, lh * 0.82).toFixed(2) + 'px', 'important');
+        }); };
+      requestAnimationFrame(() => requestAnimationFrame(sc)); setTimeout(sc, 1200); }
     this._cur = 0; this._tgt = 0;
     const q = (s) => document.querySelector(s);
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -453,7 +464,9 @@ class Component extends DCLogic {
         const kr = wk.getBoundingClientRect();
         const n = this._nProj || 8;
         const kp = Math.min(1, Math.max(0, -kr.top / Math.max(1, kr.height - window.innerHeight)));
-        row.style.transform = 'translateX(' + (-kp * (n - 1) * 100).toFixed(3) + '%)';
+        let kx = kp * (n - 1);
+        if (window.innerWidth <= 720) { const ki0 = Math.min(n - 2, Math.floor(kx)); let kt = Math.min(1, Math.max(0, (kx - ki0 - 0.3) / 0.4)); kt = kt * kt * (3 - 2 * kt); kx = ki0 + kt; }
+        row.style.transform = 'translateX(' + (-kx * 100).toFixed(3) + '%)';
         const ki = Math.round(kp * (n - 1));
         if (this.state.proj !== ki) this.setState({ proj: ki });
       }

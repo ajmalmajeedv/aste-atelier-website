@@ -183,6 +183,19 @@ main>.panel>.cap+.cap{margin-top:16px!important}
 </template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
 class Component extends DCLogic {
+  componentDidMount() {
+    { const mq = window.matchMedia('(max-width:720px)');
+      const sc = () => { if (!mq.matches) return;
+        const els = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,a,span,li,blockquote,figcaption,div,button,footer,small,em,strong,cite,label')].reverse();
+        els.forEach(e => { if (e.dataset.fsk) return;
+          if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
+          const cs = getComputedStyle(e); const f = parseFloat(cs.fontSize); if (!f) return;
+          e.dataset.fsk = '1';
+          e.style.setProperty('font-size', Math.max(9, f * 0.82).toFixed(2) + 'px', 'important');
+          const lh = parseFloat(cs.lineHeight); if (lh) e.style.setProperty('line-height', Math.max(11, lh * 0.82).toFixed(2) + 'px', 'important');
+        }); };
+      requestAnimationFrame(() => requestAnimationFrame(sc)); setTimeout(sc, 1200); }
+  }
   renderVals() {
     return {};
   }
