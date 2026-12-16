@@ -80,7 +80,12 @@ body{font-size:17px;line-height:27px}
 .svcCols p{font-size:15.5px!important;line-height:1.5!important}
 .svcWrap>p{font-size:12.5px!important;line-height:19px!important}
 .workTxt{padding:0 22px 112px!important}
-.workTxt p:last-child{font-size:16px!important;line-height:25px!important}
+.workTxt p:last-child{font-size:12.8px!important;line-height:20px!important}
+.workTxt p:first-child{font-size:10.4px!important}
+.workTxt h3{font-size:30px!important}
+.workTxt p:nth-of-type(2){font-size:12.5px!important;line-height:19px!important}
+.secStudio .rise>p:first-of-type{font-size:15.5px!important;line-height:24px!important}
+.workTxt .viewBtn{font-size:9.6px!important;min-height:36px!important;padding:0 18px!important}
 .workNav{right:auto!important;left:22px;bottom:32px!important}
 .secMeas{padding:72px 18px 32px!important}
 .calcCard{padding:24px 20px!important}
@@ -406,7 +411,7 @@ class Component extends DCLogic {
     { const mq = window.matchMedia('(max-width:720px)');
       const sc = () => { if (!mq.matches) return;
         const els = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,a,span,li,blockquote,figcaption,div,button,footer,small,em,strong,cite,label')].reverse();
-        els.forEach(e => { if (e.dataset.fsk) return;
+        els.forEach(e => { if (e.dataset.fsk || e.closest('.workTxt')) return;
           if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
           const cs = getComputedStyle(e); const f = parseFloat(cs.fontSize); if (!f) return;
           e.dataset.fsk = '1';
